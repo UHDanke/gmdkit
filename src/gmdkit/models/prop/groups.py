@@ -14,11 +14,14 @@ class IDList(IntList):
 class CenterID(int):
     def __repr__(self):
         return f"CenterID({int(self)})"
+    
+    def __str__(self):
+        return f"+{int(self)}"
 
 
 class ParentIDList(IDList):
     DECODER = staticmethod(lambda i: CenterID(i) if i.startswith("+") else int(i))
-    ENCODER = staticmethod(lambda i: ('+' if type(i) is CenterID else '') + str(i))
+    ENCODER = str
 
     def add_center(self, i: int):
         center = CenterID(i)
