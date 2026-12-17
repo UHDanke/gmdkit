@@ -37,21 +37,17 @@ def to_node(obj: Any, **kwargs):
     raise TypeError(f"Object of type {type(obj).__name__} is not serializable")
 
 
-def decode_text(string:str) -> str:
-    
-    string_bytes = string.encode("utf-8")
-    
-    decoded_bytes = base64.urlsafe_b64decode(string_bytes)
-    
+def decode_text(string: str | None) -> str:
+    if not string:
+        return ""
+    decoded_bytes = base64.urlsafe_b64decode(string.encode("utf-8"))
     return decoded_bytes.decode("utf-8", errors="surrogateescape")
 
 
-def encode_text(string:str) -> str:
-    
-    string_bytes = string.encode("utf-8", errors="surrogateescape")
-    
-    encoded_bytes = base64.urlsafe_b64encode(string_bytes)
-    
+def encode_text(string: str | None) -> str:
+    if not string:
+        return ""
+    encoded_bytes = base64.urlsafe_b64encode(string.encode("utf-8", errors="surrogateescape"))
     return encoded_bytes.decode("utf-8")
 
 
